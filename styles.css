@@ -81,12 +81,15 @@ av a, .studio-links a {
   aspect-ratio: 4 / 3;
   background: #000;
 }
-/* The video (and its shade) only show through the smoke; everything else is black. */
+/* A black smoke cutout over the video. It's shifted down so the body of the
+   cloud (not the stem) sits behind the centered logo. */
 .hero-smoke {
   position: absolute;
   inset: 0;
+  background: #000;
   -webkit-mask: url("assets/smoke-mask.webp") center / contain no-repeat;
           mask: url("assets/smoke-mask.webp") center / contain no-repeat;
+  transform: translateY(15%);
 }
 .hero-video {
   display: block;
@@ -97,7 +100,7 @@ av a, .studio-links a {
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: rgba(13, 20, 27, 0.35);
+  background: rgba(13, 20, 27, 0.2);
 }
 .hero-logo {
   position: absolute;
