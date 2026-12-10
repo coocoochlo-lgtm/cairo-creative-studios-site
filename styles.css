@@ -25,9 +25,10 @@ body {
   font-display: swap;
 }
 
-/* Navbar: pinned to the top of the page column, links on the right.
-   Transparent over the splash; once past it (.is-scrolled, set in script.js)
-   a white bar and shadow fade in and the logo spins in on the left. */
+/* Navbar: pinned to the top of the page column; the splash starts below it.
+   While the splash is in view the links sit centered. Once past it
+   (.is-scrolled, set in script.js) the links glide to the right, the bar's
+   shadow fades in and the logo spins in on the left. */
 .site-header {
   position: fixed;
   top: 0;
@@ -38,8 +39,7 @@ body {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0 8px 0 clamp(24px, 5%, 56px);
+  padding: 0 clamp(24px, 5%, 56px);
 }
 .site-header::before {
   content: "";
@@ -52,8 +52,7 @@ body {
   transition: opacity 0.4s ease;
 }
 .site-header.is-scrolled::before { opacity: 1; }
-/* Thin line across the whole bar, matching the links' resting underline:
-   white over the splash, dark once the bar fills in. */
+/* Thin line across the whole bar: the links' resting underline. */
 .site-header::after {
   content: "";
   position: absolute;
@@ -61,13 +60,21 @@ body {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.9);
-  transition: background-color 0.4s ease;
+  background: rgba(23, 33, 43, 0.55);
 }
-.site-header.is-scrolled::after { background: rgba(23, 33, 43, 0.55); }
 /* Links fill the bar's height so their underlines sit on its bottom edge,
    side by side with no gap between them. */
-.site-header nav { display: flex; align-self: stretch; }
+.site-header nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+  transition: left 0.6s cubic-bezier(0.65, 0, 0.25, 1), transform 0.6s cubic-bezier(0.65, 0, 0.25, 1);
+}
+/* Past the splash: glide over to sit 8px from the right edge. */
+.site-header.is-scrolled nav { left: calc(100% - 8px); transform: translateX(-100%); }
 
 .nav-logo {
   position: absolute;
@@ -104,12 +111,9 @@ section[id] { scroll-margin-top: 0; } /* scroll so the section's top meets the t
   font-weight: 500;
   font-size: 16px;
   letter-spacing: 0.04em;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-  transition: color 0.4s ease, text-shadow 0.4s ease;
 }
-.is-scrolled .nav-link { color: var(--ink); text-shadow: none; }
 /* The resting underline is the bar's own full-width line (.site-header::after). */
 .nav-link::after {
   content: "";
@@ -128,7 +132,7 @@ section[id] { scroll-margin-top: 0; } /* scroll so the section's top meets the t
 
 /* Click: a quick shine sweeps across the label and the underline glows. */
 .nav-link.is-shining {
-  background: linear-gradient(110deg, #fff 30%, #6fbaff 42%, #ffffff 50%, #6fbaff 58%, #fff 70%) 0 0 / 300% 100%;
+  background: linear-gradient(110deg, var(--ink) 30%, #2f8cf0 42%, #9fd2ff 50%, #2f8cf0 58%, var(--ink) 70%) 0 0 / 300% 100%;
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
@@ -155,6 +159,7 @@ a { color: inherit; }
    1200px on ultrawide screens, and goes full width on phones. */
 .page {
   position: relative;
+  padding-top: 56px; /* the splash starts below the navbar */
   --column: clamp(min(100%, 720px), 70vw, 1200px);
   width: var(--column);
   margin: 0 auto;
@@ -195,9 +200,7 @@ a { color: inherit; }
 .hero-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(rgba(13, 20, 27, 0.45), rgba(13, 20, 27, 0) 22%),
-    rgba(13, 20, 27, 0.2);
+  background: rgba(13, 20, 27, 0.2);
 }
 .hero-logo {
   position: absolute;
@@ -249,6 +252,7 @@ a { color: inherit; }
   .hero-smoke, .hero-logo img { animation: none; }
   .nav-link.is-shining, .nav-link.is-shining::after { animation: none; }
   .nav-logo { transition: opacity 0.35s ease; transform: none; }
+  .site-header nav { transition: none; }
 }
 
 .eyebrow {
