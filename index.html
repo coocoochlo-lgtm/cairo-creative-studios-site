@@ -5,63 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cairo Creative Studios — independent games and playful software.">
   <title>Cairo Creative Studios</title>
+  <link rel="preload" href="assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="page">
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Cairo Creative Studios home">
-      <span class="brand-mark">C</span>
-      <span>Cairo Creative Studios</span>
+    <a class="nav-logo" href="#top" aria-label="Back to top" tabindex="-1">
+      <img src="assets/cairo-logo.png" alt="" width="365" height="328">
     </a>
     <nav aria-label="Main navigation">
-      <a href="#games">Games</a>
-      <a href="#about">About</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#about">About</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Independent game studio</p>
-      <h1>Small teams.<br><span>Big ideas.</span></h1>
-      <p class="intro">We create distinctive games and useful tools with personality, curiosity, and care.</p>
-      <a class="button" href="#games">Explore our work</a>
+    <section class="hero" aria-label="Cairo Creative Studios">
+      <div class="hero-frame">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/little-capitol-poster.jpg" aria-hidden="true">
+          <source src="assets/little-capitol-gameplay.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-smoke" aria-hidden="true"></div>
+        <h1 class="hero-logo">
+          <img src="assets/cairo-logo.png" alt="Cairo Creative Studios" width="365" height="328">
+        </h1>
+      </div>
     </section>
 
-    <section id="games" class="portfolio">
+    <section id="projects" class="portfolio">
       <div class="section-heading">
         <p class="eyebrow">Selected work</p>
         <h2>Our portfolio</h2>
       </div>
 
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-art game-art--capital">
-            <span class="status">Coming to Google Play</span>
-            <div class="city-art" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
+      <!-- Tiles are built from the GAMES list in script.js. -->
+      <ul class="game-grid" id="game-grid"></ul>
+
+      <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox-panel">
+          <header class="lightbox-bar">
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+            <button class="lightbox-close" type="button" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </header>
+          <div class="lightbox-body">
+            <div class="lightbox-media">
+              <video class="lightbox-video" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="lightbox-info">
+              <p class="eyebrow lightbox-meta"></p>
+              <p class="lightbox-tagline"></p>
+              <p class="lightbox-description"></p>
+              <ul class="lightbox-tags"></ul>
             </div>
           </div>
-          <div class="game-copy">
-            <h3>Little Capitol</h3>
-            <p>Build and manage your own lively 3D business district, one tap at a time.</p>
-          </div>
-        </article>
-
-        <article class="game-card game-card--placeholder" id="add-project">
-          <button class="add-project" type="button" aria-label="Add a future project">
-            <span aria-hidden="true">+</span>
-            <strong>Next project</strong>
-          </button>
-        </article>
-      </div>
+          <footer class="lightbox-footer">
+            <p class="lightbox-get">Get the game</p>
+            <ul class="store-links"></ul>
+          </footer>
+        </div>
+      </dialog>
     </section>
 
     <section id="about" class="about">
-      <p class="eyebrow">Cairo Creative Studios</p>
-      <h2>Playful by nature.<br>Thoughtful by design.</h2>
+      <p class="eyebrow">About the studio</p>
+      <h2>Games and tools<br>that help people.</h2>
+      <p class="about-intro">
+        Cairo Creative Studios is a small independent studio in Indiana, making games since 2018.
+        We build with a purpose: games that push what's technically possible, stories about trauma
+        and healing, and play that leaves you inspired to keep going.
+      </p>
+
+      <div class="about-grid">
+        <article class="about-col">
+          <h3>Games</h3>
+          <p>From game-jam arcade shooters to full sims.</p>
+          <ul>
+            <li><strong>Little Capitol</strong> cozy tycoon clicker</li>
+            <li><strong>Soul Boy in Rotisserie Limbo</strong> platformer through Limbo</li>
+            <li><strong>Byte Sized Heroes</strong> open-source action, pre-alpha</li>
+            <li><strong>CardMancer</strong> active-time strategy card game</li>
+            <li><strong>Gun Face</strong> Game Boy platformer demo</li>
+            <li><strong>Nova Blaster</strong> GBJAM action game</li>
+          </ul>
+          <a class="about-more" href="https://cairocreative.itch.io" target="_blank" rel="noreferrer">All games on itch.io</a>
+        </article>
+
+        <article class="about-col">
+          <h3>Open-source tools</h3>
+          <p>What we build to make our own games, shared for yours.</p>
+          <ul>
+            <li><strong>Cairo Unity Utils</strong> core helpers for Unity</li>
+            <li><strong>Controller &amp; Entities</strong> Input System + Visual Scripting</li>
+            <li><strong>State Machines</strong> mix-and-match for Unity</li>
+            <li><strong>Menu Manager</strong> menus with UI Toolkit</li>
+            <li><strong>Function Scheduler</strong> for Construct 2</li>
+          </ul>
+          <a class="about-more" href="https://github.com/Cairo-Creative-Studios" target="_blank" rel="noreferrer">Browse on GitHub</a>
+        </article>
+
+        <article class="about-col">
+          <h3>Free assets</h3>
+          <p>An ever-growing pixel art library, free for anyone to use in their own projects.</p>
+          <a class="about-more" href="https://cairocreative.itch.io" target="_blank" rel="noreferrer">Get it on itch.io</a>
+        </article>
+      </div>
+
       <div class="studio-links">
-        <a href="https://github.com/Cairo-Creative-Studios" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://cairocreative.itch.io" target="_blank" rel="noreferrer">itch.io</a>
+        <a href="https://github.com/Cairo-Creative-Studios" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/cairo_creative" target="_blank" rel="noreferrer">X @cairo_creative</a>
+        <a href="https://www.instagram.com/cairocreativestudios/" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/share/1CXtSagASV/" target="_blank" rel="noreferrer">Facebook</a>
       </div>
     </section>
   </main>
@@ -69,6 +127,8 @@
   <footer>
     <p>&copy; <span id="year"></span> Cairo Creative Studios</p>
   </footer>
+
+  </div>
 
   <script src="script.js"></script>
 </body>
