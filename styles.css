@@ -1,7 +1,7 @@
 :root {
   --ink: #17212b;
   --paper: #f7f3ea;
-  --logo-gray: #cacfd4; /* the gray in the lower half of the Cairo logo */
+  --backdrop: #dddcd6; /* halfway between eggshell (#efe8d8) and the logo gray (#cacfd4) */
   --white: #fffdf8;
   --coral: #ef755f;
   --gold: #eebd62;
@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--logo-gray);
+  background: var(--backdrop);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -138,7 +138,7 @@ a { color: inherit; }
   text-underline-offset: 5px;
 }
 
-/* Page column: a white vertical container on the logo-gray background.
+/* Page column: a white vertical container on a warm-gray backdrop.
    Its width grows with the screen (side space widens with it), tops out at
    1200px on ultrawide screens, and goes full width on phones. */
 .page {
@@ -287,90 +287,169 @@ h1 span { color: var(--coral); }
   letter-spacing: -0.05em;
 }
 
+/* Games: a grid of logo tiles. Each opens a lightbox panel. */
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.game-card {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--paper);
-}
-.game-art {
+.game-tile {
   position: relative;
-  height: 330px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
   overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #1d2a33;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(23, 33, 43, 0.12);
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
 }
-.game-art--capital {
-  background:
-    linear-gradient(180deg, rgba(119,186,202,.15), transparent 45%),
-    linear-gradient(145deg, #8ec8d1, #d9b66f);
-}
-.status {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 2;
-  padding: 8px 10px;
-  border-radius: 999px;
-  background: var(--white);
-  font-size: 12px;
-  font-weight: 800;
-}
-.city-art {
-  position: absolute;
-  inset: auto 8% -20px;
-  height: 260px;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 18px;
-  transform: perspective(500px) rotateX(4deg);
-}
-.city-art span {
-  width: 22%;
-  min-height: 90px;
-  border: 3px solid var(--ink);
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
-  background: var(--coral);
-  box-shadow: 8px 8px 0 rgba(23,33,43,.14);
-}
-.city-art span:nth-child(2) { height: 180px; background: var(--gold); }
-.city-art span:nth-child(3) { height: 130px; background: var(--sky); }
-.city-art span:nth-child(4) { height: 220px; background: #c9a4c9; }
-.game-copy { padding: 24px; }
-.game-copy h3 { margin-bottom: 8px; font-size: 28px; }
-.game-copy p { margin-bottom: 0; line-height: 1.55; }
-
-.game-card--placeholder { min-height: 430px; }
-.add-project {
+.game-tile img {
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 430px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  display: grid;
-  place-content: center;
-  gap: 12px;
-  font: inherit;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-.add-project span {
-  width: 70px;
-  height: 70px;
+.game-tile::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.game-tile:hover,
+.game-tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(23, 33, 43, 0.22);
+  outline: none;
+}
+.game-tile:focus-visible { box-shadow: 0 0 0 3px #4aa8ff, 0 14px 34px rgba(23, 33, 43, 0.22); }
+.game-tile:hover img, .game-tile:focus-visible img { transform: scale(1.02); }
+.game-tile:hover::after, .game-tile:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* Lightbox */
+.lightbox {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.lightbox::backdrop {
+  background: rgba(13, 20, 27, 0.6);
+  backdrop-filter: blur(6px);
+}
+.lightbox[open] { animation: lightbox-in 0.4s cubic-bezier(0.2, 0.8, 0.25, 1); }
+.lightbox[open]::backdrop { animation: backdrop-in 0.4s ease; }
+.lightbox.is-closing { animation: lightbox-out 0.25s ease forwards; }
+.lightbox.is-closing::backdrop { animation: backdrop-out 0.25s ease forwards; }
+@keyframes lightbox-in { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+@keyframes lightbox-out { to { opacity: 0; transform: translateY(12px) scale(0.96); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes backdrop-out { to { opacity: 0; } }
+
+.lightbox-panel {
+  display: grid;
+  max-height: calc(100dvh - 32px);
+}
+/* Phone games: info on the left, portrait footage on the right. */
+.lightbox--phone .lightbox-panel { grid-template-columns: 1fr auto; }
+.lightbox--phone .lightbox-media { order: 2; height: min(640px, calc(100dvh - 32px)); aspect-ratio: 9 / 16; }
+/* PC games: wide footage on top, info underneath. */
+.lightbox--pc .lightbox-panel { grid-template-rows: auto 1fr; overflow-y: auto; }
+.lightbox--pc .lightbox-media { aspect-ratio: 16 / 9; }
+
+.lightbox-media { background: #0d141b; }
+.lightbox-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lightbox-info {
+  padding: clamp(24px, 4vw, 44px);
+  overflow-y: auto;
+}
+.lightbox-meta { margin-bottom: 10px; color: #6b7480; }
+.lightbox-title {
+  margin-bottom: 10px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.05;
+}
+.lightbox-tagline { margin-bottom: 16px; font-size: 18px; line-height: 1.45; font-weight: 700; }
+.lightbox-description { margin-bottom: 20px; line-height: 1.65; color: #3a4652; }
+.lightbox-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.lightbox-tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #eef0f2;
+  font-size: 13px;
+}
+.lightbox-get { margin-bottom: 12px; font-family: "Poppins", Arial, sans-serif; font-weight: 500; }
+.store-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.store-link svg { width: 26px; height: 26px; flex: none; }
+.store-link small { display: block; font-size: 11px; font-weight: 500; opacity: 0.7; line-height: 1.1; }
+.store-link span { line-height: 1.15; }
+a.store-link:hover, a.store-link:focus-visible {
+  transform: translateY(-2px);
+  background: #2563a8;
+  box-shadow: 0 8px 20px rgba(37, 99, 168, 0.35);
+  outline: none;
+}
+.store-link.is-soon { background: #eef0f2; color: #6b7480; cursor: default; }
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
   display: grid;
   place-items: center;
-  margin: 0 auto;
-  border: 2px dashed var(--ink);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  font-size: 38px;
-  font-weight: 300;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
 }
-.add-project strong { font-size: 18px; }
+.lightbox-close:hover { transform: rotate(90deg); }
+.lightbox-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+body.has-lightbox { overflow: hidden; }
 
 .about {
   max-width: 1180px;
@@ -388,7 +467,15 @@ footer {
 
 @media (max-width: 720px) {
   h1 { font-size: clamp(58px, 18vw, 88px); }
-  .game-grid { grid-template-columns: 1fr; }
-  .game-art { height: 260px; }
-  .game-card--placeholder, .add-project { min-height: 260px; }
+  /* On phones every lightbox stacks: footage on top, info scrolls below. */
+  .lightbox--phone .lightbox-panel,
+  .lightbox--pc .lightbox-panel { grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
+  .lightbox--phone .lightbox-media { order: 0; height: auto; width: 100%; aspect-ratio: 4 / 5; }
+  .lightbox-info { overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox.is-closing,
+  .lightbox[open]::backdrop, .lightbox.is-closing::backdrop { animation-duration: 0.01s; }
+  .game-tile, .game-tile img { transition: none; }
 }

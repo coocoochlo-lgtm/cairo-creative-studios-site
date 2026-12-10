@@ -40,27 +40,28 @@
         <h2>Our portfolio</h2>
       </div>
 
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-art game-art--capital">
-            <span class="status">Coming to Google Play</span>
-            <div class="city-art" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-          <div class="game-copy">
-            <h3>Little Capitol</h3>
-            <p>Build and manage your own lively 3D business district, one tap at a time.</p>
-          </div>
-        </article>
+      <!-- Tiles are built from the GAMES list in script.js. -->
+      <ul class="game-grid" id="game-grid"></ul>
 
-        <article class="game-card game-card--placeholder" id="add-project">
-          <button class="add-project" type="button" aria-label="Add a future project">
-            <span aria-hidden="true">+</span>
-            <strong>Next project</strong>
+      <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox-panel">
+          <button class="lightbox-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-        </article>
-      </div>
+          <div class="lightbox-media">
+            <video class="lightbox-video" muted loop playsinline preload="none"></video>
+          </div>
+          <div class="lightbox-info">
+            <p class="eyebrow lightbox-meta"></p>
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+            <p class="lightbox-tagline"></p>
+            <p class="lightbox-description"></p>
+            <ul class="lightbox-tags"></ul>
+            <p class="lightbox-get">Get the game</p>
+            <ul class="store-links"></ul>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <section id="about" class="about">
