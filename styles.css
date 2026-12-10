@@ -90,6 +90,7 @@ av a, .studio-links a {
   -webkit-mask: url("assets/smoke-mask.webp") center / contain no-repeat;
           mask: url("assets/smoke-mask.webp") center / contain no-repeat;
   transform: translateY(5%);
+  animation: smoke-in 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) both;
 }
 .hero-video {
   display: block;
@@ -114,6 +115,42 @@ av a, .studio-links a {
   width: 38%;
   height: auto;
   filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+  /* Intro: the logo is revealed through a growing copy of the smoke. A solid
+     layer under it fades up (--logo-solid) so the logo ends fully crisp. */
+  -webkit-mask:
+    linear-gradient(rgba(0, 0, 0, var(--logo-solid)), rgba(0, 0, 0, var(--logo-solid))),
+    url("assets/smoke-mask.webp") center / auto var(--logo-smoke) no-repeat;
+          mask:
+    linear-gradient(rgba(0, 0, 0, var(--logo-solid)), rgba(0, 0, 0, var(--logo-solid))),
+    url("assets/smoke-mask.webp") center / auto var(--logo-smoke) no-repeat;
+  animation: logo-in 2.2s cubic-bezier(0.22, 0.7, 0.2, 1) 0.45s both;
+}
+
+@property --logo-solid { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --logo-smoke { syntax: "<percentage>"; inherits: false; initial-value: 300%; }
+
+@keyframes smoke-in {
+  from { opacity: 0; transform: translateY(5%) scale(0.12) rotate(-12deg); }
+  35%  { opacity: 1; }
+  to   { opacity: 1; transform: translateY(5%) scale(1) rotate(0deg); }
+}
+
+@keyframes logo-in {
+  from {
+    --logo-solid: 0; --logo-smoke: 30%;
+    transform: scale(0.72);
+    filter: brightness(0.15) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+  }
+  55% { --logo-solid: 0; }
+  to {
+    --logo-solid: 1; --logo-smoke: 300%;
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-smoke, .hero-logo img { animation: none; }
 }
 
 .eyebrow {
