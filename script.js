@@ -115,8 +115,23 @@ lightbox.addEventListener("close", () => {
 // Fill the navbar and spin the logo in once the splash has scrolled away.
 const header = document.querySelector(".site-header");
 const hero = document.querySelector(".hero");
+const splashIntro = [hero.querySelector(".hero-smoke"), hero.querySelector(".hero-logo img")];
+
+// Replay the splash's smoke + logo intro, so the logo looks like it travels
+// back down from the navbar into the splash.
+function replaySplashIntro() {
+  if (reduceMotion.matches) return;
+  splashIntro.forEach((el) => {
+    el.style.animation = "none";
+    void el.offsetWidth;
+    el.style.animation = "";
+  });
+}
+
 new IntersectionObserver(([entry]) => {
+  const wasScrolled = header.classList.contains("is-scrolled");
   header.classList.toggle("is-scrolled", !entry.isIntersecting);
+  if (entry.isIntersecting && wasScrolled) replaySplashIntro();
 }, { rootMargin: `-${header.offsetHeight + 1}px 0px 0px 0px` }).observe(hero);
 
 document.querySelector(".nav-logo").addEventListener("click", (event) => {
