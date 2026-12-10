@@ -1,7 +1,7 @@
 :root {
   --ink: #17212b;
   --paper: #f7f3ea;
-  --eggshell: #efe8d8;
+  --logo-gray: #cacfd4; /* the gray in the lower half of the Cairo logo */
   --white: #fffdf8;
   --coral: #ef755f;
   --gold: #eebd62;
@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--eggshell);
+  background: var(--logo-gray);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -138,7 +138,7 @@ a { color: inherit; }
   text-underline-offset: 5px;
 }
 
-/* Page column: a white vertical container on an eggshell background.
+/* Page column: a white vertical container on the logo-gray background.
    Its width grows with the screen (side space widens with it), tops out at
    1200px on ultrawide screens, and goes full width on phones. */
 .page {
@@ -149,9 +149,9 @@ a { color: inherit; }
   min-height: 100vh;
   background: #ffffff;
   box-shadow:
-    0 0 24px rgba(74, 60, 34, 0.06),
-    0 0 80px rgba(74, 60, 34, 0.08),
-    0 0 200px rgba(74, 60, 34, 0.10);
+    0 0 24px rgba(38, 46, 56, 0.06),
+    0 0 80px rgba(38, 46, 56, 0.08),
+    0 0 200px rgba(38, 46, 56, 0.10);
 }
 
 /* Hero: full logo over gameplay footage, always a 4:3 (640x480) splash.
