@@ -52,6 +52,19 @@ body {
   transition: opacity 0.4s ease;
 }
 .site-header.is-scrolled::before { opacity: 1; }
+/* Thin line across the whole bar, matching the links' resting underline:
+   white over the splash, dark once the bar fills in. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: background-color 0.4s ease;
+}
+.site-header.is-scrolled::after { background: rgba(23, 33, 43, 0.55); }
 /* Links fill the bar's height so their underlines sit on its bottom edge,
    side by side with no gap between them. */
 .site-header nav { display: flex; align-self: stretch; }
@@ -97,8 +110,7 @@ section[id] { scroll-margin-top: 0; } /* scroll so the section's top meets the t
   transition: color 0.4s ease, text-shadow 0.4s ease;
 }
 .is-scrolled .nav-link { color: var(--ink); text-shadow: none; }
-/* Thin white underline at rest. */
-.nav-link::before,
+/* The resting underline is the bar's own full-width line (.site-header::after). */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -108,14 +120,10 @@ section[id] { scroll-margin-top: 0; } /* scroll so the section's top meets the t
   border-radius: 3px;
   transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease;
 }
-.nav-link::before { width: 100%; background: rgba(255, 255, 255, 0.9); }
-.is-scrolled .nav-link::before { background: rgba(23, 33, 43, 0.55); }
 /* Blue underline fills left to right and thickens on hover/focus. */
 .nav-link::after { width: 0; background: var(--nav-blue); }
 .nav-link:hover::after,
 .nav-link:focus-visible::after { width: 100%; height: 3px; }
-.nav-link:hover::before,
-.nav-link:focus-visible::before { height: 3px; }
 .nav-link:focus-visible { outline: none; }
 
 /* Click: a quick shine sweeps across the label and the underline glows. */
