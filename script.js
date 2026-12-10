@@ -41,6 +41,7 @@ GAMES.forEach((game) => {
   li.innerHTML = `
     <button class="game-tile" type="button" data-game="${game.id}" data-hint="View game" aria-haspopup="dialog">
       <img src="${game.logo}" alt="${game.title}" loading="lazy">
+      <span class="tile-press" aria-hidden="true"></span>
     </button>`;
   grid.append(li);
 });
@@ -89,7 +90,7 @@ grid.addEventListener("click", (event) => {
   tile.classList.remove("is-glossing");
   void tile.offsetWidth;
   tile.classList.add("is-glossing");
-  tile.addEventListener("animationend", () => tile.classList.remove("is-glossing"), { once: true });
+  tile.querySelector(".tile-press").addEventListener("animationend", () => tile.classList.remove("is-glossing"), { once: true });
   setTimeout(() => openGame(game), 320);
 });
 lightbox.querySelector(".lightbox-close").addEventListener("click", closeGame);

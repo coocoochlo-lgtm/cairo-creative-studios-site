@@ -330,7 +330,7 @@ h1 span { color: var(--coral); }
   font-size: 13px;
   font-weight: 500;
   opacity: 0;
-  z-index: 2;
+  z-index: 3;
   transform: translate(-50%, -8px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -343,12 +343,28 @@ h1 span { color: var(--coral); }
 .game-tile:focus-visible { box-shadow: 0 0 0 3px #4aa8ff, 0 14px 34px rgba(23, 33, 43, 0.22); }
 .game-tile:hover img, .game-tile:focus-visible img { transform: scale(1.02); filter: brightness(1.1); }
 
+/* Click, under the gloss: a dark inner edge (following the rounded shape)
+   rushes in fast, then eases back out slowly, so the tile feels pressed in. */
+.game-tile .tile-press {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.game-tile.is-glossing .tile-press { animation: tile-press 1.1s both; }
+@keyframes tile-press {
+  0%   { box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  14%  { box-shadow: inset 0 0 56px 16px rgba(0, 0, 0, 0.88); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
+  100% { box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
 /* Click: a diagonal gloss sweeps across the tile. */
 .game-tile::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   /* Hard-edged band, same width as before. */
   background: linear-gradient(115deg,
@@ -523,5 +539,5 @@ body.has-lightbox { overflow: hidden; }
   .lightbox[open], .lightbox.is-closing,
   .lightbox[open]::backdrop, .lightbox.is-closing::backdrop { animation-duration: 0.01s; }
   .game-tile, .game-tile img { transition: none; }
-  .game-tile.is-glossing::before { animation: none; }
+  .game-tile.is-glossing::before, .game-tile.is-glossing .tile-press { animation: none; }
 }
