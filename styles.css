@@ -79,7 +79,7 @@ body {
   transform: rotate(0deg) scale(1);
 }
 
-section[id] { scroll-margin-top: 56px; }
+section[id] { scroll-margin-top: 0; } /* scroll so the section's top meets the top of the screen */
 
 .nav-link {
   --nav-blue: #4aa8ff;
@@ -514,6 +514,8 @@ body.has-lightbox { overflow: hidden; }
 
 .about {
   max-width: 1180px;
+  min-height: 100vh; /* last section: tall enough to scroll its top to the top of the screen */
+  min-height: 100svh;
   margin: 0 auto;
   padding: 110px clamp(24px, 5%, 56px);
 }
