@@ -79,7 +79,14 @@ av a, .studio-links a {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: #0d141b;
+  background: #000;
+}
+/* The video (and its shade) only show through the smoke; everything else is black. */
+.hero-smoke {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("assets/smoke-mask.webp") center / contain no-repeat;
+          mask: url("assets/smoke-mask.webp") center / contain no-repeat;
 }
 .hero-video {
   display: block;
@@ -90,15 +97,14 @@ av a, .studio-links a {
 .hero-shade {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at center, rgba(13, 20, 27, 0.45), rgba(13, 20, 27, 0.8)),
-    linear-gradient(rgba(13, 20, 27, 0.2), rgba(13, 20, 27, 0.2));
+  background: rgba(13, 20, 27, 0.35);
 }
 .hero-logo {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  max-width: none;
   margin: 0;
 }
 .hero-logo img {
