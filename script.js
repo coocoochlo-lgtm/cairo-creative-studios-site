@@ -81,7 +81,16 @@ function closeGame() {
 
 grid.addEventListener("click", (event) => {
   const tile = event.target.closest(".game-tile");
-  if (tile) openGame(GAMES.find((g) => g.id === tile.dataset.game));
+  if (!tile) return;
+  const game = GAMES.find((g) => g.id === tile.dataset.game);
+  if (reduceMotion.matches) return openGame(game);
+
+  // Gloss sweeps across the tile, then the panel opens partway through it.
+  tile.classList.remove("is-glossing");
+  void tile.offsetWidth;
+  tile.classList.add("is-glossing");
+  tile.addEventListener("animationend", () => tile.classList.remove("is-glossing"), { once: true });
+  setTimeout(() => openGame(game), 320);
 });
 lightbox.querySelector(".lightbox-close").addEventListener("click", closeGame);
 // Click outside the panel (on the backdrop) closes it.

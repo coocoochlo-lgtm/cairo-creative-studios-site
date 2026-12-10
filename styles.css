@@ -315,7 +315,7 @@ h1 span { color: var(--coral); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
 }
 .game-tile::after {
   content: attr(data-hint);
@@ -330,6 +330,7 @@ h1 span { color: var(--coral); }
   font-size: 13px;
   font-weight: 500;
   opacity: 0;
+  z-index: 2;
   transform: translate(-50%, -8px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -340,7 +341,28 @@ h1 span { color: var(--coral); }
   outline: none;
 }
 .game-tile:focus-visible { box-shadow: 0 0 0 3px #4aa8ff, 0 14px 34px rgba(23, 33, 43, 0.22); }
-.game-tile:hover img, .game-tile:focus-visible img { transform: scale(1.02); }
+.game-tile:hover img, .game-tile:focus-visible img { transform: scale(1.02); filter: brightness(1.1); }
+
+/* Click: a diagonal gloss sweeps across the tile. */
+.game-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 42%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.18) 58%,
+    transparent 70%);
+  transform: translateX(-120%);
+}
+.game-tile.is-glossing::before { animation: tile-gloss 0.65s cubic-bezier(0.3, 0.6, 0.3, 1); }
+@keyframes tile-gloss {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(120%); }
+}
 .game-tile:hover::after, .game-tile:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* Lightbox */
@@ -501,4 +523,5 @@ body.has-lightbox { overflow: hidden; }
   .lightbox[open], .lightbox.is-closing,
   .lightbox[open]::backdrop, .lightbox.is-closing::backdrop { animation-duration: 0.01s; }
   .game-tile, .game-tile img { transition: none; }
+  .game-tile.is-glossing::before { animation: none; }
 }
