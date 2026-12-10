@@ -82,14 +82,14 @@ av a, .studio-links a {
   background: #000;
 }
 /* A black smoke cutout over the video. It's shifted down so the body of the
-   cloud (not the stem) sits behind the centered logo. */
+   cloud sits right behind the centered logo. */
 .hero-smoke {
   position: absolute;
   inset: 0;
   background: #000;
   -webkit-mask: url("assets/smoke-mask.webp") center / contain no-repeat;
           mask: url("assets/smoke-mask.webp") center / contain no-repeat;
-  transform: translateY(15%);
+  transform: translateY(5%);
 }
 .hero-video {
   display: block;
