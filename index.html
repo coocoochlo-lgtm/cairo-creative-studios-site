@@ -45,21 +45,27 @@
 
       <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
         <div class="lightbox-panel">
-          <button class="lightbox-close" type="button" aria-label="Close">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-          <div class="lightbox-media">
-            <video class="lightbox-video" muted loop playsinline preload="none"></video>
-          </div>
-          <div class="lightbox-info">
-            <p class="eyebrow lightbox-meta"></p>
+          <header class="lightbox-bar">
             <h3 class="lightbox-title" id="lightbox-title"></h3>
-            <p class="lightbox-tagline"></p>
-            <p class="lightbox-description"></p>
-            <ul class="lightbox-tags"></ul>
+            <button class="lightbox-close" type="button" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </header>
+          <div class="lightbox-body">
+            <div class="lightbox-media">
+              <video class="lightbox-video" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="lightbox-info">
+              <p class="eyebrow lightbox-meta"></p>
+              <p class="lightbox-tagline"></p>
+              <p class="lightbox-description"></p>
+              <ul class="lightbox-tags"></ul>
+            </div>
+          </div>
+          <footer class="lightbox-footer">
             <p class="lightbox-get">Get the game</p>
             <ul class="store-links"></ul>
-          </div>
+          </footer>
         </div>
       </dialog>
     </section>

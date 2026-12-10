@@ -368,41 +368,64 @@ h1 span { color: var(--coral); }
 @keyframes backdrop-in { from { opacity: 0; } }
 @keyframes backdrop-out { to { opacity: 0; } }
 
+/* Panel: title bar, then footage + info, then store links along the bottom. */
 .lightbox-panel {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   max-height: calc(100dvh - 32px);
 }
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px 12px clamp(20px, 3vw, 28px);
+  border-bottom: 1px solid #e8eaed;
+}
+.lightbox-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  overflow-y: auto;
+}
+.lightbox-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 20px clamp(20px, 3vw, 32px);
+  border-top: 1px solid #e8eaed;
+  background: #f7f8f9;
+}
+
 /* Phone games: info on the left, portrait footage on the right. */
-.lightbox--phone .lightbox-panel { grid-template-columns: 1fr auto; }
-.lightbox--phone .lightbox-media { order: 2; height: min(640px, calc(100dvh - 32px)); aspect-ratio: 9 / 16; }
+.lightbox--phone .lightbox-body { grid-template-columns: 1fr auto; }
+.lightbox--phone .lightbox-media { order: 2; height: min(560px, calc(100dvh - 200px)); aspect-ratio: 9 / 16; }
 /* PC games: wide footage on top, info underneath. */
-.lightbox--pc .lightbox-panel { grid-template-rows: auto 1fr; overflow-y: auto; }
 .lightbox--pc .lightbox-media { aspect-ratio: 16 / 9; }
 
 .lightbox-media { background: #0d141b; }
 .lightbox-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.lightbox-info {
-  padding: clamp(24px, 4vw, 44px);
-  overflow-y: auto;
-}
+.lightbox-info { padding: clamp(24px, 4vw, 40px); }
 .lightbox-meta { margin-bottom: 10px; color: #6b7480; }
 .lightbox-title {
-  margin-bottom: 10px;
+  margin: 0;
   font-family: "Poppins", Arial, sans-serif;
   font-weight: 500;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.05;
+  font-size: 18px;
+  line-height: 1.2;
 }
 .lightbox-tagline { margin-bottom: 16px; font-size: 18px; line-height: 1.45; font-weight: 700; }
 .lightbox-description { margin-bottom: 20px; line-height: 1.65; color: #3a4652; }
-.lightbox-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.lightbox-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lightbox-tags li {
   padding: 5px 11px;
   border-radius: 999px;
   background: #eef0f2;
   font-size: 13px;
 }
-.lightbox-get { margin-bottom: 12px; font-family: "Poppins", Arial, sans-serif; font-weight: 500; }
+.lightbox-get { margin: 0; font-family: "Poppins", Arial, sans-serif; font-weight: 500; }
 .store-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .store-link {
   display: inline-flex;
@@ -430,25 +453,21 @@ a.store-link:hover, a.store-link:focus-visible {
 .store-link.is-soon { background: #eef0f2; color: #6b7480; cursor: default; }
 
 .lightbox-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
-.lightbox-close:hover { transform: rotate(90deg); }
-.lightbox-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.lightbox-close:hover, .lightbox-close:focus-visible { background: #eef0f2; transform: rotate(90deg); outline: none; }
+.lightbox-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 body.has-lightbox { overflow: hidden; }
 
 .about {
@@ -457,7 +476,7 @@ body.has-lightbox { overflow: hidden; }
   padding: 110px clamp(24px, 5%, 56px);
 }
 .studio-links { display: flex; gap: 24px; margin-top: 36px; }
-footer {
+.page > footer {
   max-width: 1180px;
   margin: 0 auto;
   padding: 24px clamp(24px, 5%, 56px);
@@ -468,10 +487,14 @@ footer {
 @media (max-width: 720px) {
   h1 { font-size: clamp(58px, 18vw, 88px); }
   /* On phones every lightbox stacks: footage on top, info scrolls below. */
-  .lightbox--phone .lightbox-panel,
-  .lightbox--pc .lightbox-panel { grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
+  .lightbox--phone .lightbox-body { grid-template-columns: 1fr; }
   .lightbox--phone .lightbox-media { order: 0; height: auto; width: 100%; aspect-ratio: 4 / 5; }
-  .lightbox-info { overflow: visible; }
+  .lightbox-footer { padding: 14px 16px; }
+  .lightbox-get { display: none; }
+  .store-links { flex-wrap: nowrap; width: 100%; gap: 10px; }
+  .store-links li { flex: 1; min-width: 0; }
+  .store-link { width: 100%; justify-content: center; padding: 10px 12px; }
+  .store-link small { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
