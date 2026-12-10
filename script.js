@@ -24,11 +24,31 @@ const GAMES = [
       { store: "play", label: "Google Play", note: "Coming soon", url: null },
     ],
   },
+  {
+    id: "remedy-toolkit",
+    title: "The Remedy Toolkit",
+    layout: "pc",
+    mediaAspect: "1280 / 498",
+    hint: "View project",
+    getLabel: "Get the toolkit",
+    logo: "assets/games/remedy-toolkit-tile.webp",
+    video: "assets/games/remedy-toolkit-demo.mp4",
+    poster: "assets/games/remedy-toolkit-poster.jpg",
+    meta: "Unity framework · Visual scripting",
+    tagline: "Build your game, not your infrastructure.",
+    description:
+      "A modular gameplay framework for Unity built around Schematics, a node editor where every prefab gets its own graph. Components wire themselves up through zero-allocation signals, and graphs run without reflection: about 15x faster than Unity Visual Scripting on a full physics character controller. It also has state machines that read like an event sheet, reusable function graphs, Mesh Graphs for procedural modelling with auto LOD, paintable node-built Smart Materials, Sound Cues where sound muffles around corners, and ready-made controllers, cameras, weapons, inventory and UI. Teams can edit the same scene live, and Sprocket, a voice-driven assistant that runs entirely on your machine, builds graphs for you.",
+    tags: ["Unity", "C#", "Node editor", "Procedural meshes", "Spatial audio", "Local AI"],
+    links: [
+      { store: "github", label: "GitHub", note: "Open source · Unity 2022+", url: "https://github.com/coocoochlo-lgtm/schematics-toolkit/tree/claude/fervent-faraday-yo5lk5" },
+    ],
+  },
 ];
 
 const STORE_ICONS = {
-  // Simple house-drawn glyphs: a game controller for itch.io, a play button for Google Play.
+  // Simple drawn glyphs: a controller for itch.io, a play button for Google Play, </> for GitHub.
   itch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 7h9a5 5 0 0 1 4.9 6l-.8 3.6a2.4 2.4 0 0 1-4.1 1.1L14.6 16H9.4l-1.9 1.7a2.4 2.4 0 0 1-4.1-1.1L2.6 13A5 5 0 0 1 7.5 7Zm-.5 3v1.3H5.7v1.4H7V14h1.4v-1.3h1.3v-1.4H8.4V10H7Zm8.8.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Zm1.9 1.9a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8c0-1 1.1-1.6 2-1.1l12.4 7.6c.8.5.8 1.7 0 2.2L8 20.3c-.9.5-2-.1-2-1.1V3.8Z"/></svg>',
 };
 
@@ -39,7 +59,7 @@ const lbVideo = lightbox.querySelector(".lightbox-video");
 GAMES.forEach((game) => {
   const li = document.createElement("li");
   li.innerHTML = `
-    <button class="game-tile" type="button" data-game="${game.id}" data-hint="View game" aria-haspopup="dialog">
+    <button class="game-tile" type="button" data-game="${game.id}" data-hint="${game.hint || "View game"}" aria-haspopup="dialog">
       <img src="${game.logo}" alt="${game.title}" loading="lazy">
       <span class="tile-press" aria-hidden="true"></span>
     </button>`;
@@ -52,6 +72,8 @@ function openGame(game) {
   lightbox.querySelector(".lightbox-title").textContent = game.title;
   lightbox.querySelector(".lightbox-tagline").textContent = game.tagline;
   lightbox.querySelector(".lightbox-description").textContent = game.description;
+  lightbox.querySelector(".lightbox-get").textContent = game.getLabel || "Get the game";
+  lightbox.querySelector(".lightbox-media").style.aspectRatio = game.mediaAspect || "";
   lightbox.querySelector(".lightbox-tags").innerHTML = game.tags.map((t) => `<li>${t}</li>`).join("");
   lightbox.querySelector(".store-links").innerHTML = game.links
     .map((l) => {
