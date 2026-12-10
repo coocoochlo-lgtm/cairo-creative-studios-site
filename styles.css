@@ -1,6 +1,7 @@
 :root {
   --ink: #17212b;
   --paper: #f7f3ea;
+  --eggshell: #efe8d8;
   --white: #fffdf8;
   --coral: #ef755f;
   --gold: #eebd62;
@@ -13,7 +14,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--eggshell);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -24,7 +25,7 @@ body {
   justify-content: space-between;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 12px clamp(24px, 5%, 56px);
 }
 
 .brand {
@@ -56,19 +57,28 @@ av a, .studio-links a {
   text-underline-offset: 5px;
 }
 
-/* Hero: full logo over portrait gameplay footage.
-   The frame is a vertical column. Its side padding grows with screen width,
-   so the column widens gently (420px to 600px) and never balloons on ultrawide
-   screens. Phones in portrait get the full width. */
-.hero {
-  --hero-column: clamp(420px, 30vw, 600px);
-  padding: 0 max(0px, calc((100% - var(--hero-column)) / 2));
-  background: var(--ink);
+/* Page column: a white vertical container on an eggshell background.
+   Its width grows with the screen (side space widens with it), tops out at
+   1200px on ultrawide screens, and goes full width on phones. */
+.page {
+  --column: clamp(min(100%, 720px), 70vw, 1200px);
+  width: var(--column);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #ffffff;
+  box-shadow:
+    0 0 24px rgba(74, 60, 34, 0.06),
+    0 0 80px rgba(74, 60, 34, 0.08),
+    0 0 200px rgba(74, 60, 34, 0.10);
 }
+
+/* Hero: full logo over gameplay footage, always a 4:3 (640x480) splash.
+   The video fills the width and crops off the top and bottom. */
+.hero { background: var(--ink); }
 .hero-frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 3;
   background: #0d141b;
 }
 .hero-video {
@@ -92,7 +102,7 @@ av a, .studio-links a {
   margin: 0;
 }
 .hero-logo img {
-  width: 62%;
+  width: 38%;
   height: auto;
   filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
 }
@@ -135,8 +145,7 @@ h1 span { color: var(--coral); }
 }
 
 .portfolio {
-  padding: 96px max(24px, calc((100% - 1132px) / 2));
-  background: var(--white);
+  padding: 96px clamp(24px, 5%, 56px);
 }
 .section-heading { margin-bottom: 32px; }
 .section-heading h2, .about h2 {
@@ -234,13 +243,13 @@ h1 span { color: var(--coral); }
 .about {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 110px 24px;
+  padding: 110px clamp(24px, 5%, 56px);
 }
 .studio-links { display: flex; gap: 24px; margin-top: 36px; }
 footer {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 24px clamp(24px, 5%, 56px);
   border-top: 1px solid var(--line);
   font-size: 13px;
 }
